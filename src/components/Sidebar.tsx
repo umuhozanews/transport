@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import {
   LayoutDashboard, BarChart2, ScrollText,
-  Settings, LogOut, ChevronDown, ChevronRight, Radio,
+  Settings, LogOut, ChevronDown, ChevronRight, Radio, Ticket,
 } from 'lucide-react'
 import { useAuth, can } from '../store/AuthContext'
 import { useRoleLabel } from '../lib/i18nHelpers'
@@ -53,6 +53,7 @@ export default function Sidebar({ active, onNavigate, onLogout }: SidebarProps) 
 
   const navItems: NavItem[] = [
     { id: 'dashboard', labelKey: 'nav.operations', icon: <LayoutDashboard size={19}/> },
+    { id: 'ticketing', labelKey: 'nav.ticketing', icon: <Ticket size={19}/> },
     { id: 'live-tracking', labelKey: 'nav.liveTracking', icon: <Radio size={19}/> },
     ...(can.seeReports(role)  ? [{ id: 'reports', labelKey: 'nav.reports', icon: <BarChart2 size={19}/> }] : []),
     ...(can.seeAuditLog(role) ? [{ id: 'audit', labelKey: 'nav.audit', icon: <ScrollText size={19}/> }] : []),

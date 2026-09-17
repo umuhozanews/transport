@@ -103,6 +103,60 @@ export const api = {
     }>(`/tracking/routes/${encodeURIComponent(routeNumber)}/stops`),
 
   getActiveOperations: () => request<import('../types').ActiveOperations>('/operations/active'),
+
+  searchTrips: (params?: { from?: string; to?: string; date?: string }) => {
+    const q = new URLSearchParams()
+    if (params?.from) q.append('from', params.from)
+    if (params?.to) q.append('to', params.to)
+    if (params?.date) q.append('date', params.date)
+    return request<{ date: string; totalTrips: number; trips: import('../types').Trip[] }>(
+      `/tickets/trips?${q.toString()}`
+    )
+  },
+
+  getTripSeats: (tripId: string) =>
+    request<{
+      tripId: string
+      routeNumber: string
+      departureDate: string
+      departureTime: string
+      capacity: number
+      fare: number
+      seats: import('../types').SeatInfo[]
+    }>(`/tickets/trips/${encodeURIComponent(tripId)}/seats`),
+
+  bookTicket: (payload: import('../types').BookTicketPayload) =>
+    request<import('../types').Ticket>('/tickets/book', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
+
+  lookupTicket: (params: { pnr?: string; phone?: string }) => {
+    const q = new URLSearchParams()
+    if (params.pnr) q.append('pnr', params.pnr)
+    if (params.phone) q.append('phone', params.phone)
+    return request<import('../types').Ticket[]>(`/tickets/lookup?${q.toString()}`)
+  },
+
+  getTickets: (params?: { status?: string; search?: string; date?: string }) => {
+    const q = new URLSearchParams()
+    if (params?.status) q.append('status', params.status)
+    if (params?.search) q.append('search', params.search)
+    if (params?.date) q.append('date', params.date)
+    return request<import('../types').Ticket[]>(`/tickets?${q.toString()}`)
+  },
+
+  confirmTicketPayment: (id: string, paymentMethod: import('../types').PaymentMethod) =>
+    request<import('../types').Ticket>(`/tickets/${id}/confirm-payment`, {
+      method: 'POST',
+      body: JSON.stringify({ paymentMethod }),
+    }),
+
+  cancelTicket: (id: string) =>
+    request<import('../types').Ticket>(`/tickets/${id}/cancel`, { method: 'POST' }),
+
+  checkinTicket: (id: string) =>
+    request<import('../types').Ticket>(`/tickets/${id}/checkin`, { method: 'POST' }),
 }
 
 export { ApiError }

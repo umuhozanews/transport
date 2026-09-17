@@ -41,6 +41,7 @@
   },
   "nav": {
     "operations": "Imirimo",
+    "ticketing": "Amatike n'Imyanya",
     "liveTracking": "Gukurikirana",
     "reports": "Raporo",
     "audit": "Ibyakozwe",
@@ -51,6 +52,7 @@
   },
   "pages": {
     "dashboard": "Incamake y'Imirimo",
+    "ticketing": "Kugura Amatike n'Ukubika Imyanya (Obilet)",
     "liveTracking": "Gukurikirana Bisi",
     "reports": "Raporo",
     "audit": "Ibyakozwe",

@@ -68,6 +68,7 @@ enum AuditModule {
   System
   Terminal
   Tracking
+  Ticket
 }
 
 enum DutyStatus {
@@ -92,6 +93,7 @@ model User {
   dutyStatus DutyStatus @default(OnDuty)
   captainId String?    @unique
   captain   Captain?   @relation(fields: [captainId], references: [id], onDelete: SetNull)
+  tickets   Ticket[]
   createdAt DateTime   @default(now())
   updatedAt DateTime   @updatedAt
 }
@@ -109,6 +111,7 @@ model Route {
   captains     Captain[]
   transactions Transaction[]
   routeStops   RouteStop[]
+  tickets      Ticket[]
   createdAt    DateTime      @default(now())
   updatedAt    DateTime      @updatedAt
 }
@@ -142,6 +145,7 @@ model Bus {
   lastLocationAt   DateTime?
   trackingStatus   TrackingStatus @default(Idle)
   stopProgress     Int            @default(0)
+  tickets          Ticket[]
   createdAt        DateTime       @default(now())
   updatedAt        DateTime       @updatedAt
 }
@@ -204,3 +208,52 @@ model AuditLog {
   module    AuditModule
   detail    String
 }
+
+enum TicketStatus {
+  Confirmed
+  Reserved
+  Cancelled
+  CheckedIn
+}
+
+model Ticket {
+  id                String        @id @default(cuid())
+  pnr               String        @unique
+  routeId           String?
+  route             Route?        @relation(fields: [routeId], references: [id], onDelete: SetNull)
+  routeNumber       String
+  fromCity          String
+  toCity            String
+  departureDate     String
+  departureTime     String
+  arrivalTime       String?
+  busId             String?
+  bus               Bus?          @relation(fields: [busId], references: [id], onDelete: SetNull)
+  busPlate          String
+  busModel          String?
+  captainName       String?
+  seatNumbers       String
+  seatsCount        Int           @default(1)
+  passengerName     String
+  passengerPhone    String
+  passengerEmail    String?
+  passengerGender   String?
+  passengerIdNumber String?
+  boardingStop      String?
+  dropoffStop       String?
+  unitPrice         Int
+  totalAmount       Int
+  paymentMethod     PaymentMethod @default(MoMo)
+  bookingType       String        @default("Purchase")
+  status            TicketStatus  @default(Confirmed)
+  reservedUntil     DateTime?
+  paidAt            DateTime?
+  checkedInAt       DateTime?
+  cancelledAt       DateTime?
+  qrCodeData        String
+  createdById       String?
+  createdBy         User?         @relation(fields: [createdById], references: [id], onDelete: SetNull)
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
+}
+

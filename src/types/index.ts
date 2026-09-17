@@ -162,3 +162,104 @@ export interface ActiveOperations {
     driversOnDuty: number
   }>
 }
+
+export type TicketStatus = 'Confirmed' | 'Reserved' | 'Cancelled' | 'CheckedIn'
+
+export interface Ticket {
+  id: string
+  pnr: string
+  routeId?: string | null
+  routeNumber: string
+  fromCity: string
+  toCity: string
+  departureDate: string
+  departureTime: string
+  arrivalTime?: string | null
+  busId?: string | null
+  busPlate: string
+  busModel?: string | null
+  captainName?: string | null
+  seatNumbers: string
+  seatsCount: number
+  passengerName: string
+  passengerPhone: string
+  passengerEmail?: string | null
+  passengerGender?: string | null
+  passengerIdNumber?: string | null
+  boardingStop?: string | null
+  dropoffStop?: string | null
+  unitPrice: number
+  totalAmount: number
+  paymentMethod: PaymentMethod
+  bookingType: string
+  status: TicketStatus
+  reservedUntil?: string | null
+  paidAt?: string | null
+  checkedInAt?: string | null
+  cancelledAt?: string | null
+  qrCodeData: string
+  createdAt: string
+}
+
+export interface Trip {
+  tripId: string
+  routeNumber: string
+  from: string
+  to: string
+  departureDate: string
+  departureTime: string
+  arrivalTime: string
+  duration: string
+  durationMinutes: number
+  distanceKm: number
+  fare: number
+  scheduleName: string
+  shift: 'Morning' | 'Afternoon' | 'Evening' | 'Night'
+  operator: string
+  bus: {
+    regNumber: string
+    model: string
+    capacity: number
+    type: string
+    features: string[]
+  }
+  captain: {
+    name: string
+    rating: number
+  }
+  availableSeats: number
+  totalSeats: number
+  stops: { name: string; latitude: number; longitude: number; order: number }[]
+}
+
+export interface SeatInfo {
+  seatNumber: number
+  status: 'available' | 'occupied' | 'reserved'
+  gender?: 'Male' | 'Female'
+  passengerName?: string
+  pnr?: string
+}
+
+export interface BookTicketPayload {
+  routeNumber: string
+  fromCity: string
+  toCity: string
+  departureDate: string
+  departureTime: string
+  arrivalTime?: string
+  busPlate: string
+  busModel?: string
+  captainName?: string
+  seatNumbers: number[] | string[]
+  passengerName: string
+  passengerPhone: string
+  passengerEmail?: string
+  passengerGender?: 'Male' | 'Female'
+  passengerIdNumber?: string
+  boardingStop?: string
+  dropoffStop?: string
+  unitPrice: number
+  paymentMethod: PaymentMethod
+  bookingType: 'Purchase' | 'Reservation'
+}
+

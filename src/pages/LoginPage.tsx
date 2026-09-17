@@ -1,11 +1,12 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Eye, EyeOff, LogIn, ChevronDown, ChevronUp, MapPin } from 'lucide-react'
+import { Eye, EyeOff, LogIn, ChevronDown, ChevronUp, MapPin, Ticket } from 'lucide-react'
 import { useAuth, DEMO_ACCOUNTS } from '../store/AuthContext'
 import { useRoleLabel } from '../lib/i18nHelpers'
 import { ROLE_BADGE_CLASS } from '../lib/roles'
 import LanguageSwitcher from '../components/LanguageSwitcher'
 import LiveTracking from './LiveTracking'
+import TicketingPage from './TicketingPage'
 
 function HorizonLogoSVG() {
   return (
@@ -35,6 +36,35 @@ export default function LoginPage() {
   const [loading, setLoading]   = useState(false)
   const [showDemo, setShowDemo] = useState(false)
   const [showTrack, setShowTrack] = useState(false)
+  const [showBooking, setShowBooking] = useState(false)
+
+  if (showBooking) {
+    return (
+      <div className="min-h-screen bg-[#f0f2f7]">
+        <header className="bg-[#0A2558] px-6 py-4 flex items-center justify-between sticky top-0 z-30 shadow-md">
+          <div className="flex items-center gap-3">
+            <HorizonLogoSVG />
+            <div>
+              <div className="text-lg font-black text-red-500 leading-tight">HORIZON EXPRESS</div>
+              <div className="text-xs text-white/70">Online Bus Ticket Booking & Reservation (Obilet Portal)</div>
+            </div>
+          </div>
+          <div className="flex items-center gap-3">
+            <LanguageSwitcher variant="dark" />
+            <button
+              onClick={() => setShowBooking(false)}
+              className="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold text-white transition-colors"
+            >
+              {t('login.backToSignIn')}
+            </button>
+          </div>
+        </header>
+        <main className="p-5 lg:p-7 max-w-6xl mx-auto">
+          <TicketingPage />
+        </main>
+      </div>
+    )
+  }
 
   if (showTrack) {
     return (
@@ -180,8 +210,17 @@ export default function LoginPage() {
             </form>
 
             <button
+              type="button"
+              onClick={() => setShowBooking(true)}
+              className="w-full mt-4 flex items-center justify-center gap-2 py-3.5 rounded-xl bg-gradient-to-r from-red-600 to-red-700 hover:from-red-700 hover:to-red-800 text-white font-extrabold text-sm shadow-md shadow-red-600/20 transition-all active:scale-98"
+            >
+              <Ticket size={17} />
+              <span>Book Bus Ticket Online (Obilet Portal)</span>
+            </button>
+
+            <button
               onClick={() => setShowTrack(true)}
-              className="w-full mt-4 flex items-center justify-center gap-2 py-3 rounded-xl border-2 border-[#0A2558]/20 text-[#0A2558] font-bold text-sm hover:bg-blue-50 transition-colors"
+              className="w-full mt-2.5 flex items-center justify-center gap-2 py-3 rounded-xl border-2 border-[#0A2558]/20 text-[#0A2558] font-bold text-sm hover:bg-blue-50 transition-colors"
             >
               <MapPin size={16}/> {t('login.trackBuses')}
             </button>

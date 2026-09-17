@@ -22,3 +22,13 @@ body {
   background: #c7d2fe;
   border-radius: 3px;
 }
+
+@media print {
+  body {
+    background-color: white !important;
+  }
+  header, aside, footer {
+    display: none !important;
+  }
+}
+

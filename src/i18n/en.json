@@ -41,6 +41,7 @@
   },
   "nav": {
     "operations": "Operations",
+    "ticketing": "Tickets & Reservations",
     "liveTracking": "Live Tracking",
     "reports": "Reports",
     "audit": "Audit Log",
@@ -51,6 +52,7 @@
   },
   "pages": {
     "dashboard": "Operations Dashboard",
+    "ticketing": "Tickets & Seat Reservations (Obilet)",
     "liveTracking": "Live Bus Tracking",
     "reports": "Reports",
     "audit": "Audit Log",

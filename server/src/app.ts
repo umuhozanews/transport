@@ -10,6 +10,7 @@ import auditRoutes from './routes/audit.routes.js'
 import dashboardRoutes from './routes/dashboard.routes.js'
 import trackingRoutes from './routes/tracking.routes.js'
 import operationsRoutes from './routes/operations.routes.js'
+import ticketsRoutes from './routes/tickets.routes.js'
 
 export function createApp() {
   const app = express()
@@ -35,6 +36,7 @@ export function createApp() {
   app.use('/api/dashboard', dashboardRoutes)
   app.use('/api/tracking', trackingRoutes)
   app.use('/api/operations', operationsRoutes)
+  app.use('/api/tickets', ticketsRoutes)
 
   app.use((_req, res) => {
     res.status(404).json({ error: 'Not found.' })
