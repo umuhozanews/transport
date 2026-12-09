@@ -157,6 +157,21 @@ export const api = {
 
   checkinTicket: (id: string) =>
     request<import('../types').Ticket>(`/tickets/${id}/checkin`, { method: 'POST' }),
+
+  getAttendance: (date?: string) =>
+    request<import('../types').AttendanceRecord[]>(
+      `/attendance${date ? `?date=${date}` : ''}`
+    ),
+  createAttendance: (data: Omit<import('../types').AttendanceRecord, 'id'>) =>
+    request<import('../types').AttendanceRecord>('/attendance', {
+      method: 'POST', body: JSON.stringify(data),
+    }),
+  updateAttendance: (id: string, data: Partial<Pick<import('../types').AttendanceRecord, 'checkInTime' | 'status' | 'busAssigned'>>) =>
+    request<import('../types').AttendanceRecord>(`/attendance/${id}`, {
+      method: 'PUT', body: JSON.stringify(data),
+    }),
+  deleteAttendance: (id: string) =>
+    request<{ ok: boolean }>(`/attendance/${id}`, { method: 'DELETE' }),
 }
 
 export { ApiError }

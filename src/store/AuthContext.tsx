@@ -22,10 +22,11 @@ export const DEMO_ACCOUNTS = [
 ]
 
 export const can = {
-  seeReports:    (r: Role) => r === 'admin',
-  seeAuditLog:   (r: Role) => r === 'admin',
-  seeSetup:      (r: Role) => r === 'admin',
-  manageUsers:   (r: Role) => r === 'admin',
+  seeReports:     (r: Role) => r === 'admin',
+  seeAuditLog:    (r: Role) => r === 'admin',
+  seeSetup:       (r: Role) => r === 'admin',
+  seeAttendance:  (r: Role) => r === 'admin',
+  manageUsers:    (r: Role) => r === 'admin',
 }
 
 interface AuthCtx {

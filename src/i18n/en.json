@@ -43,6 +43,7 @@
     "operations": "Operations",
     "ticketing": "Tickets & Reservations",
     "liveTracking": "Live Tracking",
+    "attendance": "Attendance",
     "reports": "Reports",
     "audit": "Audit Log",
     "setup": "Setup",
@@ -56,6 +57,7 @@
     "liveTracking": "Live Bus Tracking",
     "reports": "Reports",
     "audit": "Audit Log",
+    "attendance": "Driver Attendance",
     "routeMap": "Route Map",
     "busProfile": "Bus Profile",
     "busCaptain": "Bus Captain"

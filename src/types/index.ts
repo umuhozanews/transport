@@ -240,6 +240,17 @@ export interface SeatInfo {
   pnr?: string
 }
 
+export type AttendanceStatus = 'Present' | 'Late' | 'Absent'
+
+export interface AttendanceRecord {
+  id: string
+  captainName: string
+  date: string        // "YYYY-MM-DD"
+  checkInTime: string // "HH:MM"
+  status: AttendanceStatus
+  busAssigned: string // reg number or "—"
+}
+
 export interface BookTicketPayload {
   routeNumber: string
   fromCity: string

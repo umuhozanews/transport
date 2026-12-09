@@ -56,18 +56,20 @@ const terminals = [
 ]
 
 const transactions = [
-  { route: 'KL1', from: 'Kigali', to: 'Musanze', captain: 'Jean Paul Habimana', date: '2024-05-12 08:30', amount: 84000, method: 'MoMo' as PaymentMethod, status: 'Success' as TxStatus, passengers: 42 },
-  { route: 'KL2', from: 'Kigali', to: 'Huye', captain: 'Marie Claire Uwimana', date: '2024-05-12 09:15', amount: 96000, method: 'Cash' as PaymentMethod, status: 'Success' as TxStatus, passengers: 38 },
-  { route: 'KL3', from: 'Kigali', to: 'Rubavu', captain: 'Emmanuel Nsabimana', date: '2024-05-12 10:00', amount: 138000, method: 'Card' as PaymentMethod, status: 'Success' as TxStatus, passengers: 46 },
-  { route: 'KL4', from: 'Kigali', to: 'Rusizi', captain: 'Celestin Ndayisaba', date: '2024-05-12 11:30', amount: 115000, method: 'MoMo' as PaymentMethod, status: 'Pending' as TxStatus, passengers: 35 },
-  { route: 'KL1', from: 'Kigali', to: 'Musanze', captain: 'Jean Paul Habimana', date: '2024-05-12 12:00', amount: 90000, method: 'Cash' as PaymentMethod, status: 'Success' as TxStatus, passengers: 45 },
-  { route: 'KL2', from: 'Kigali', to: 'Huye', captain: 'Marie Claire Uwimana', date: '2024-05-12 13:45', amount: 20000, method: 'Airtel' as PaymentMethod, status: 'Failed' as TxStatus, passengers: 8 },
-  { route: 'KL5', from: 'Kigali', to: 'Rwamagana', captain: 'Patrick Niyonzima', date: '2024-05-12 14:20', amount: 48000, method: 'Card' as PaymentMethod, status: 'Success' as TxStatus, passengers: 40 },
-  { route: 'KL4', from: 'Kigali', to: 'Rusizi', captain: 'Celestin Ndayisaba', date: '2024-05-12 15:10', amount: 140000, method: 'MoMo' as PaymentMethod, status: 'Success' as TxStatus, passengers: 44 },
-  { route: 'KL1', from: 'Kigali', to: 'Musanze', captain: 'Jean Paul Habimana', date: '2024-05-12 16:00', amount: 82000, method: 'Cash' as PaymentMethod, status: 'Success' as TxStatus, passengers: 41 },
-  { route: 'KL5', from: 'Kigali', to: 'Rwamagana', captain: 'Patrick Niyonzima', date: '2024-05-12 17:30', amount: 45000, method: 'Airtel' as PaymentMethod, status: 'Pending' as TxStatus, passengers: 37 },
-  { route: 'KL3', from: 'Kigali', to: 'Rubavu', captain: 'Emmanuel Nsabimana', date: '2024-05-12 18:00', amount: 132000, method: 'MoMo' as PaymentMethod, status: 'Success' as TxStatus, passengers: 44 },
-  { route: 'KL2', from: 'Kigali', to: 'Huye', captain: 'Marie Claire Uwimana', date: '2024-05-12 19:15', amount: 100000, method: 'Cash' as PaymentMethod, status: 'Success' as TxStatus, passengers: 40 },
+  { route: 'KL1', from: 'Kigali', to: 'Musanze',   captain: 'Jean Paul Habimana',    date: '2026-01-10 08:30', amount:  84000, method: 'MoMo'   as PaymentMethod, status: 'Success' as TxStatus, passengers: 42 },
+  { route: 'KL2', from: 'Kigali', to: 'Huye',      captain: 'Marie Claire Uwimana',  date: '2026-02-14 09:15', amount:  96000, method: 'Cash'   as PaymentMethod, status: 'Success' as TxStatus, passengers: 38 },
+  { route: 'KL3', from: 'Kigali', to: 'Rubavu',    captain: 'Emmanuel Nsabimana',    date: '2026-03-05 10:00', amount: 138000, method: 'Card'   as PaymentMethod, status: 'Success' as TxStatus, passengers: 46 },
+  { route: 'KL4', from: 'Kigali', to: 'Rusizi',    captain: 'Celestin Ndayisaba',    date: '2026-04-20 11:30', amount: 115000, method: 'MoMo'   as PaymentMethod, status: 'Success' as TxStatus, passengers: 35 },
+  { route: 'KL1', from: 'Kigali', to: 'Musanze',   captain: 'Jean Paul Habimana',    date: '2026-05-08 12:00', amount:  90000, method: 'Cash'   as PaymentMethod, status: 'Success' as TxStatus, passengers: 45 },
+  { route: 'KL2', from: 'Kigali', to: 'Huye',      captain: 'Marie Claire Uwimana',  date: '2026-06-15 13:45', amount: 112000, method: 'Airtel' as PaymentMethod, status: 'Success' as TxStatus, passengers: 44 },
+  { route: 'KL3', from: 'Kigali', to: 'Rubavu',    captain: 'Emmanuel Nsabimana',    date: '2026-07-22 09:00', amount: 145000, method: 'MoMo'   as PaymentMethod, status: 'Success' as TxStatus, passengers: 48 },
+  { route: 'KL5', from: 'Kigali', to: 'Rwamagana', captain: 'Patrick Niyonzima',     date: '2026-08-11 08:30', amount:  56000, method: 'Cash'   as PaymentMethod, status: 'Success' as TxStatus, passengers: 46 },
+  { route: 'KL6', from: 'Kigali', to: 'Nyagatare', captain: 'Alice Mukandayisenga',  date: '2026-09-03 07:30', amount:  90000, method: 'MoMo'   as PaymentMethod, status: 'Success' as TxStatus, passengers: 45 },
+  { route: 'KL1', from: 'Kigali', to: 'Musanze',   captain: 'Jean Paul Habimana',    date: '2026-10-18 10:00', amount:  96000, method: 'Card'   as PaymentMethod, status: 'Success' as TxStatus, passengers: 48 },
+  { route: 'KL2', from: 'Kigali', to: 'Huye',      captain: 'Jeannette Mukamana',    date: '2026-11-07 11:30', amount: 100000, method: 'MoMo'   as PaymentMethod, status: 'Success' as TxStatus, passengers: 40 },
+  { route: 'KL1', from: 'Kigali', to: 'Musanze',   captain: 'Jean Paul Habimana',    date: '2026-12-01 08:00', amount:  86000, method: 'Cash'   as PaymentMethod, status: 'Success' as TxStatus, passengers: 43 },
+  { route: 'KL4', from: 'Kigali', to: 'Rusizi',    captain: 'Celestin Ndayisaba',    date: '2026-12-05 09:30', amount: 120000, method: 'MoMo'   as PaymentMethod, status: 'Success' as TxStatus, passengers: 30 },
+  { route: 'KL2', from: 'Kigali', to: 'Huye',      captain: 'Marie Claire Uwimana',  date: '2026-12-07 10:00', amount:  95000, method: 'Card'   as PaymentMethod, status: 'Failed' as TxStatus,  passengers:  8 },
 ]
 
 const users = [
@@ -253,6 +255,26 @@ async function main() {
         station: user.station,
         dutyStatus: 'OnDuty',
         captainId: user.captainName ? captainMap.get(user.captainName) : null,
+      },
+    })
+  }
+
+  console.log('Seeding attendance...')
+  const today = new Date().toISOString().slice(0, 10)
+  const attendanceSeed = [
+    { captainName: 'Jean Paul Habimana', checkInTime: '06:45', status: 'Present' as const, busAssigned: 'RAB 234 A' },
+    { captainName: 'Marie Claire Uwimana', checkInTime: '07:02', status: 'Present' as const, busAssigned: 'RAB 456 B' },
+    { captainName: 'Patrick Niyonzima', checkInTime: '07:38', status: 'Late' as const, busAssigned: '—' },
+    { captainName: 'Emmanuel Nsabimana', checkInTime: '—', status: 'Absent' as const, busAssigned: '—' },
+  ]
+  for (const record of attendanceSeed) {
+    await prisma.attendance.create({
+      data: {
+        captainName: record.captainName,
+        date: today,
+        checkInTime: record.checkInTime,
+        status: record.status,
+        busAssigned: record.busAssigned,
       },
     })
   }
